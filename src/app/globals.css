@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* ===== SIENA Dark Cinematic Theme ===== */
+  --color-bg-primary: #0a0a0c;
+  --color-bg-secondary: #121215;
+  --color-bg-tertiary: #1a1a20;
+  --color-bg-elevated: #22222a;
+  --color-bg-hover: #2a2a32;
+  --color-bg-sidebar: #0e0e12;
+
+  --color-text-primary: #ece6d5;
+  --color-text-secondary: #958f80;
+  --color-text-tertiary: #645f53;
+  --color-text-inverse: #0a0a0c;
+
+  --color-accent: #c4a24a;
+  --color-accent-hover: #d4b35a;
+  --color-accent-dim: #3d3520;
+  --color-accent-glow: rgba(196, 162, 74, 0.15);
+
+  --color-border-primary: #282830;
+  --color-border-secondary: #1e1e24;
+  --color-border-accent: rgba(196, 162, 74, 0.25);
+
+  --color-danger: #c44e3d;
+  --color-danger-hover: #d45a4a;
+  --color-danger-bg: #2f1a16;
+  --color-danger-border: #4a2520;
+
+  --color-success: #5a9e6f;
+  --color-success-bg: #1a2a1e;
+
+  /* Legacy shims for easier migration */
+  --color-sidebar: #0e0e12;
+  --color-card: #1a1a20;
+  --color-border: #282830;
+  --color-primary: #c4a24a;
+  --color-primary-light: #3d3520;
+  --color-muted: #645f53;
+  --color-surface: #121215;
+}
+
+body {
+  background: #0a0a0c;
+  color: #ece6d5;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* 自定义滚动条 — dark */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a32;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a44;
+}
+
+/* 拖拽相关 */
+.dragging {
+  opacity: 0.5;
+  box-shadow: 0 8px 24px rgba(196, 162, 74, 0.15);
+}
+
+/* 滑出面板动画 */
+.panel-enter {
+  transform: translateX(100%);
+}
+.panel-enter-active {
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.panel-exit {
+  transform: translateX(0);
+}
+.panel-exit-active {
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 图片网格 — 行式排列（从左到右、从上到下） */
+.masonry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.masonry-item {
+  flex: 0 0 calc(50% - 5px);
+  max-width: calc(50% - 5px);
+}
+@media (min-width: 640px) {
+  .masonry { gap: 12px; }
+  .masonry-item {
+    flex: 0 0 calc(33.333% - 8px);
+    max-width: calc(33.333% - 8px);
+  }
+}
+@media (min-width: 1024px) {
+  .masonry { gap: 12px; }
+  .masonry-item {
+    flex: 0 0 calc(20% - 9.6px);
+    max-width: calc(20% - 9.6px);
+  }
+}
+@media (min-width: 1440px) {
+  .masonry { gap: 12px; }
+  .masonry-item {
+    flex: 0 0 calc(16.666% - 10px);
+    max-width: calc(16.666% - 10px);
+  }
+}
+
+/* SIENA film poster gradient text */
+.text-cinematic {
+  background: linear-gradient(135deg, #ece6d5 0%, #c4a24a 50%, #958f80 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* SIENA separator line */
+.cinematic-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 162, 74, 0.5), transparent);
+}
+
+/* SIENA card overlay gradient */
+.cinematic-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+}
+
+/* 素材选中状态 */
+.asset-selected {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 12px rgba(196, 162, 74, 0.15);
+}
+
+/* 上传按钮脉冲动画 */
+@keyframes upload-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 162, 74, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(196, 162, 74, 0); }
+}
